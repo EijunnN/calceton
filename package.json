@@ -1,0 +1,13 @@
+{
+  "name": "calceton",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun server/index.js",
+    "build": "bun build --compile --aot --outfile=calceton ./server/index.js ./server/partida.js --asset=index.html --asset=js --asset=img",
+    "dev": "bun --watch server/index.js",
+    "test": "bun test"
+  },
+  "engines": { "bun": ">=1.5.0" }
+}

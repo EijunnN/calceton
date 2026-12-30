@@ -1,0 +1,5 @@
+
+# Calcetón (/opt/calceton)
+calceton.nomatch.dev {
+	reverse_proxy calceton:3000
+}

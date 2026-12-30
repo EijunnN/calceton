@@ -1,0 +1,19 @@
+# Juego + Caddy (HTTPS automático). Uso: DOMINIO=juego.tudominio.com docker compose up -d --build
+services:
+  juego:
+    build: .
+    # Si el ejecutable AOT (experimental) te da problemas, quita la almohadilla para usar Bun normal:
+    # command: bun server/index.js
+    restart: unless-stopped
+    environment:
+      MAX_SALAS: 40
+      MAX_JUGADORES: 16
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [juego]
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMINIO:?Indica tu dominio, por ejemplo DOMINIO=juego.tudominio.com} --to juego:3000
+    volumes: ["caddy:/data"]
+volumes:
+  caddy:

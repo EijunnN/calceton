@@ -1,0 +1,19 @@
+[Unit]
+Description=Calcetón, servidor de juego
+After=network.target
+
+[Service]
+User=calceton
+WorkingDirectory=/opt/calceton
+# Respaldo sin AOT: ExecStart=/usr/local/bin/bun server/index.js
+ExecStart=/opt/calceton/calceton
+Environment=HOST=127.0.0.1 PORT=3000 TRUST_PROXY=1
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

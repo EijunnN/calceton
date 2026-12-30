@@ -1,0 +1,21 @@
+# Para vps1.nomatch.dev, donde el Caddy de Estrato (en Docker) ya atiende los puertos 80 y 443.
+# El juego entra en su red y Caddy le habla por el nombre "calceton": no ocupa ningún puerto del VPS.
+# Uso: docker compose -f compose.vps.yaml up -d --build
+name: calceton
+services:
+  calceton:
+    build: .
+    image: calceton:latest
+    restart: unless-stopped
+    # Respaldo sin AOT: command: bun server/index.js
+    environment:
+      MAX_SALAS: 40
+      MAX_JUGADORES: 16
+    # para no quitarle recursos a lo demás que corre en el VPS
+    cpus: 2
+    mem_limit: 1g
+    networks: [web]
+networks:
+  web:
+    name: estrato_default
+    external: true

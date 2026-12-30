@@ -1,0 +1,8 @@
+node_modules
+tests
+deploy
+.claude
+.git
+.env
+calceton
+calceton.exe
