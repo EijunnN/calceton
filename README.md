@@ -85,3 +85,7 @@ Reiniciar corta las partidas en marcha: las salas viven en memoria y no se guard
 - `js/net.js` adelanta la partida en tu pantalla para que no notes el retardo y se corrige con cada foto.
 - Abierto sin servidor, el juego funciona igual en solitario y el botón «Jugar con amigos» no aparece.
 - Sin rivales y con dos o más personas, el programa completo son cuatro rondas por puntos: ganar suma tantos puntos como jugadores haya y nadie queda eliminado. Las reglas están en `seats` y `score` (`js/levels.js`).
+
+## Licencia
+
+[MIT](LICENSE)
